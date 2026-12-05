@@ -1,0 +1,24 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: TESTER TCM
+
+BO_ 256 VehicleInputs: 4 TESTER
+ SG_ VehicleSpeed : 0|16@1+ (0.1,0) [0|300] "km/h" TCM
+ SG_ ThrottlePct : 16|8@1+ (1,0) [0|100] "%" TCM
+ SG_ OutputSpeedValid : 24|1@1+ (1,0) [0|1] "" TCM
+
+BO_ 512 TcmStatus: 4 TCM
+ SG_ CurrentGear : 0|4@1+ (1,0) [0|8] "" TESTER
+ SG_ DtcActive : 4|1@1+ (1,0) [0|1] "" TESTER
+ SG_ CommLost : 5|1@1+ (1,0) [0|1] "" TESTER
+ SG_ LimpMode : 6|1@1+ (1,0) [0|1] "" TESTER
+ SG_ DtcCode : 8|16@1+ (1,0) [0|9999] "" TESTER
+
+CM_ SG_ 256 OutputSpeedValid "1 = output speed sensor signal OK, 0 = signal lost (used for fault injection)";
+CM_ SG_ 512 DtcCode "Numeric part of the OBD-II code, e.g. 720 means P0720";
+CM_ SG_ 512 CommLost "1 = no VehicleInputs received within the timeout window";
+CM_ SG_ 512 LimpMode "1 = TCM is holding the fail-safe gear because of a fault";
